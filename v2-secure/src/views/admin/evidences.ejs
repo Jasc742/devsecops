@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin — EvidenciaSegura V2</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="lab-warning lab-warning-secure">✅ V2 — Acceso admin verificado en servidor</div>
+  <%- include('../partials/navbar') %>
+  <main class="container">
+    <h2>Panel de Administración</h2>
+    <p class="admin-subtitle">Todas las evidencias del sistema (rol admin requerido y verificado en servidor)</p>
+    <section>
+      <h3>Evidencias (<%= evidences.length %>)</h3>
+      <table class="data-table">
+        <thead>
+          <tr><th>ID</th><th>Título</th><th>Propietario</th><th>Curso</th><th>Estado</th><th>Archivo</th></tr>
+        </thead>
+        <tbody>
+          <% evidences.forEach(function(ev) { %>
+            <tr>
+              <td><%= ev.id %></td>
+              <td><a href="/evidences/<%= ev.id %>"><%= ev.title %></a></td>
+              <td><%= ev.owner ? ev.owner.email : 'unknown' %></td>
+              <td><%= ev.course %></td>
+              <td><span class="evidence-status status-<%= ev.status %>"><%= ev.status %></span></td>
+              <td><%= ev.storedFilename ? '✅' : '—' %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </section>
+    <section style="margin-top:2rem">
+      <h3>Usuarios (<%= users.length %>)</h3>
+      <table class="data-table">
+        <thead>
+          <tr><th>ID</th><th>Email</th><th>Rol</th><th>Registro</th></tr>
+        </thead>
+        <tbody>
+          <% users.forEach(function(u) { %>
+            <tr>
+              <td><%= u.id %></td>
+              <td><%= u.email %></td>
+              <td><strong><%= u.role %></strong></td>
+              <td><%= new Date(u.createdAt).toLocaleDateString('es') %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

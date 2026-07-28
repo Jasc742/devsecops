@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Error — EvidenciaSegura V2</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="lab-warning lab-warning-secure">✅ V2 — Mensaje de error genérico (LAB-VULN-05 corregido)</div>
+  <%- include('partials/navbar') %>
+  <main class="container">
+    <div class="error-card">
+      <h2>Error <%= status || 500 %></h2>
+      <!-- V2: Mensaje genérico al cliente; sin stack trace -->
+      <p><%= message || 'Ocurrió un error inesperado' %></p>
+      <% if (typeof correlationId !== 'undefined' && correlationId) { %>
+        <p class="correlation-id">ID de correlación: <code><%= correlationId %></code></p>
+      <% } %>
+      <a href="/evidences" class="btn btn-primary">Volver al inicio</a>
+    </div>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>

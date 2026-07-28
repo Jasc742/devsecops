@@ -1,0 +1,44 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        Int        @id @default(autoincrement())
+  email     String     @unique
+  // V2: Argon2id hash — robusto, con salt, factor ajustable
+  password  String
+  role      Role       @default(student)
+  createdAt DateTime   @default(now())
+  evidences Evidence[]
+}
+
+model Evidence {
+  id               Int      @id @default(autoincrement())
+  title            String
+  description      String
+  course           String
+  status           Status   @default(draft)
+  ownerId          Int
+  owner            User     @relation(fields: [ownerId], references: [id])
+  storedFilename   String?  // UUID — nunca el nombre del cliente
+  originalFilename String?  // Solo como metadato; saneado
+  mimeType         String?
+  sizeBytes        Int?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+enum Role {
+  student
+  admin
+}
+
+enum Status {
+  draft
+  submitted
+}

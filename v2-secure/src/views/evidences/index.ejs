@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evidencias — EvidenciaSegura V2</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="lab-warning lab-warning-secure">
+    ✅ VERSIÓN SEGURA v2 | Búsqueda: Prisma ORM (sin SQLi) | IDOR: verificación de propiedad activa
+  </div>
+
+  <%- include('../partials/navbar') %>
+
+  <main class="container">
+    <div class="page-header">
+      <h2>Evidencias Académicas</h2>
+      <a href="/evidences/new" class="btn btn-primary">+ Nueva Evidencia</a>
+    </div>
+
+    <form action="/evidences" method="GET" class="search-form">
+      <input type="text" name="q" placeholder="Buscar evidencias... (v2: Prisma ORM parametrizado)"
+             value="<%= searchQuery %>" class="search-input">
+      <button type="submit" class="btn btn-secondary">Buscar</button>
+    </form>
+
+    <% if (searchQuery) { %>
+      <p class="search-info">
+        Resultados para: <strong><%= searchQuery %></strong>
+      </p>
+    <% } %>
+
+    <% if (evidences.length === 0) { %>
+      <div class="empty-state">
+        <p>No hay evidencias registradas.</p>
+      </div>
+    <% } else { %>
+      <div class="evidence-grid">
+        <% evidences.forEach(function(ev) { %>
+          <div class="evidence-card">
+            <div class="evidence-card-header">
+              <span class="evidence-status status-<%= ev.status %>"><%= ev.status %></span>
+              <span class="evidence-course"><%= ev.course %></span>
+            </div>
+            <h3><a href="/evidences/<%= ev.id %>"><%= ev.title %></a></h3>
+            <!-- V2: descripción con escape automático (corrección LAB-VULN-07) -->
+            <p class="evidence-desc"><%= ev.description.substring(0, 100) %>...</p>
+            <div class="evidence-card-footer">
+              <span class="evidence-owner">👤 <%= ev.owner ? ev.owner.email : 'unknown' %></span>
+              <div class="evidence-actions">
+                <a href="/evidences/<%= ev.id %>/edit" class="btn btn-sm btn-secondary">Editar</a>
+                <form action="/evidences/<%= ev.id %>?_method=DELETE" method="POST" style="display:inline">
+                  <button type="submit" class="btn btn-sm btn-danger"
+                          onclick="return confirm('¿Eliminar esta evidencia?')">Eliminar</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    <% } %>
+  </main>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>

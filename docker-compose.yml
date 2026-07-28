@@ -1,0 +1,130 @@
+# ============================================================
+# EvidenciaSegura — Docker Compose
+# ============================================================
+# Uso:
+#   docker compose --profile insecure up --build
+#   docker compose --profile secure   up --build
+#
+# ADVERTENCIA: v1-insecure es deliberadamente vulnerable.
+# Solo exponer en 127.0.0.1. Nunca en 0.0.0.0 ni en Internet.
+# ============================================================
+
+name: evidenciasegura
+
+services:
+
+  # ──────────────────────────────────────────
+  # VERSIÓN INSEGURA  (perfil: insecure)
+  # ──────────────────────────────────────────
+  db-insecure:
+    image: postgres:16-alpine
+    profiles: [insecure]
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${V1_POSTGRES_USER:-v1user}
+      POSTGRES_PASSWORD: ${V1_POSTGRES_PASSWORD:-v1pass}
+      POSTGRES_DB: ${V1_POSTGRES_DB:-evidencia_v1}
+    volumes:
+      - db_insecure_data:/var/lib/postgresql/data
+    networks:
+      - net-insecure
+    ports:
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${V1_POSTGRES_USER:-v1user} -d ${V1_POSTGRES_DB:-evidencia_v1}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app-insecure:
+    build:
+      context: ./v1-insecure
+      dockerfile: Dockerfile
+    profiles: [insecure]
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      SESSION_SECRET: ${V1_SESSION_SECRET:-lab-insecure-secret-do-not-use-in-prod}
+      DATABASE_URL: postgresql://${V1_POSTGRES_USER:-v1user}:${V1_POSTGRES_PASSWORD:-v1pass}@db-insecure:5432/${V1_POSTGRES_DB:-evidencia_v1}
+      PORT: 3001
+      UPLOAD_DIR: /app/uploads
+    volumes:
+      - uploads_insecure:/app/uploads
+    ports:
+      - "127.0.0.1:3001:3001"
+    depends_on:
+      db-insecure:
+        condition: service_healthy
+    networks:
+      - net-insecure
+    labels:
+      lab.warning: "DELIBERADAMENTE VULNERABLE — SOLO LABORATORIO LOCAL"
+
+  # ──────────────────────────────────────────
+  # VERSIÓN SEGURA  (perfil: secure)
+  # ──────────────────────────────────────────
+  db-secure:
+    image: postgres:16-alpine
+    profiles: [secure]
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${V2_POSTGRES_USER:-v2user}
+      POSTGRES_PASSWORD: ${V2_POSTGRES_PASSWORD:-v2pass_CHANGE_ME}
+      POSTGRES_DB: ${V2_POSTGRES_DB:-evidencia_v2}
+    volumes:
+      - db_secure_data:/var/lib/postgresql/data
+    networks:
+      - net-secure
+    ports:
+      - "127.0.0.1:5434:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${V2_POSTGRES_USER:-v2user} -d ${V2_POSTGRES_DB:-evidencia_v2}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app-secure:
+    build:
+      context: ./v2-secure
+      dockerfile: Dockerfile
+    profiles: [secure]
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      SESSION_SECRET: ${V2_SESSION_SECRET:-CHANGE_ME_generate_with_openssl_rand_base64_32}
+      DATABASE_URL: postgresql://${V2_POSTGRES_USER:-v2user}:${V2_POSTGRES_PASSWORD:-v2pass_CHANGE_ME}@db-secure:5432/${V2_POSTGRES_DB:-evidencia_v2}
+      PORT: 3002
+      UPLOAD_DIR: /app/uploads
+      MAX_FILE_SIZE_MB: ${V2_MAX_FILE_SIZE_MB:-5}
+      RATE_LIMIT_WINDOW_MS: ${V2_RATE_LIMIT_WINDOW_MS:-900000}
+      RATE_LIMIT_MAX: ${V2_RATE_LIMIT_MAX_REQUESTS:-100}
+      LOGIN_RATE_LIMIT_MAX: ${V2_LOGIN_RATE_LIMIT_MAX:-10}
+    volumes:
+      - uploads_secure:/app/uploads
+    ports:
+      - "127.0.0.1:3002:3002"
+    depends_on:
+      db-secure:
+        condition: service_healthy
+    networks:
+      - net-secure
+
+# ──────────────────────────────────────────
+# Redes (aisladas por versión)
+# ──────────────────────────────────────────
+networks:
+  net-insecure:
+    driver: bridge
+    internal: false
+  net-secure:
+    driver: bridge
+    internal: false
+
+# ──────────────────────────────────────────
+# Volúmenes
+# ──────────────────────────────────────────
+volumes:
+  db_insecure_data:
+  db_secure_data:
+  uploads_insecure:
+  uploads_secure:

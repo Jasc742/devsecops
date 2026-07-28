@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Editar — EvidenciaSegura V2</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="lab-warning lab-warning-secure">✅ V2 — Verificación de propiedad activa</div>
+  <%- include('../partials/navbar') %>
+  <main class="container">
+    <div class="page-header">
+      <a href="/evidences/<%= evidence.id %>" class="btn btn-sm btn-outline">← Volver</a>
+      <h2>Editar Evidencia</h2>
+    </div>
+    <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+    <div class="form-card">
+      <form action="/evidences/<%= evidence.id %>?_method=PATCH" method="POST">
+        <div class="form-group">
+          <label for="title">Título *</label>
+          <input type="text" id="title" name="title" required class="form-control" value="<%= evidence.title %>">
+        </div>
+        <div class="form-group">
+          <label for="description">Descripción *</label>
+          <textarea id="description" name="description" required class="form-control" rows="4"><%= evidence.description %></textarea>
+        </div>
+        <div class="form-group">
+          <label for="course">Curso *</label>
+          <input type="text" id="course" name="course" required class="form-control" value="<%= evidence.course %>">
+        </div>
+        <div class="form-group">
+          <label for="status">Estado</label>
+          <select id="status" name="status" class="form-control">
+            <option value="draft" <%= evidence.status === 'draft' ? 'selected' : '' %>>Borrador</option>
+            <option value="submitted" <%= evidence.status === 'submitted' ? 'selected' : '' %>>Enviado</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <a href="/evidences/<%= evidence.id %>" class="btn btn-outline">Cancelar</a>
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

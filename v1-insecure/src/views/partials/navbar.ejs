@@ -1,0 +1,13 @@
+<nav class="navbar">
+  <a href="/evidences" class="nav-brand">EvidenciaSegura <span class="badge-v1">V1</span></a>
+  <div class="nav-links">
+    <span class="nav-user">👤 <%= user.email %> (<%= user.role %>)</span>
+    <a href="/evidences" class="nav-link">Evidencias</a>
+    <% if (user.role === 'admin') { %>
+      <a href="/admin/evidences" class="nav-link nav-admin">Admin</a>
+    <% } %>
+    <form action="/auth/logout" method="POST" style="display:inline">
+      <button type="submit" class="btn btn-sm btn-outline">Salir</button>
+    </form>
+  </div>
+</nav>

@@ -1,0 +1,34 @@
+version: 2
+updates:
+  # Dependencias npm de v2-secure
+  - package-ecosystem: "npm"
+    directory: "/v2-secure"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "security"
+    commit-message:
+      prefix: "chore(deps)"
+    open-pull-requests-limit: 10
+
+  # Dependencias npm de v1-insecure
+  - package-ecosystem: "npm"
+    directory: "/v1-insecure"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "chore(deps-v1)"
+
+  # GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "github-actions"
+    commit-message:
+      prefix: "chore(actions)"

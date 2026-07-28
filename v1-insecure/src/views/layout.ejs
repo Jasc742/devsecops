@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EvidenciaSegura — <%= typeof title !== 'undefined' ? title : 'Cargando...' %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="lab-warning">
+    ⚠️ VERSIÓN INSEGURA — Solo uso académico local | LAB-VULN activas: 01, 02, 03, 04, 05, 06
+  </div>
+
+  <% if (typeof user !== 'undefined' && user) { %>
+  <nav class="navbar">
+    <a href="/evidences" class="nav-brand">EvidenciaSegura <span class="badge-v1">V1-INSECURE</span></a>
+    <div class="nav-links">
+      <span class="nav-user">👤 <%= user.email %> (<%= user.role %>)</span>
+      <a href="/evidences" class="nav-link">Mis Evidencias</a>
+      <% if (user.role === 'admin') { %>
+        <a href="/admin/evidences" class="nav-link nav-admin">Panel Admin</a>
+      <% } %>
+      <form action="/auth/logout" method="POST" style="display:inline">
+        <button type="submit" class="btn btn-sm btn-outline">Cerrar sesión</button>
+      </form>
+    </div>
+  </nav>
+  <% } %>
+
+  <main class="container">
+    <%- body %>
+  </main>
+
+  <footer class="footer">
+    <p>EvidenciaSegura V1-Insecure | Proyecto académico de laboratorio | ⚠️ Solo uso local</p>
+  </footer>
+</body>
+</html>

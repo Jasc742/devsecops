@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= evidence.title %> — EvidenciaSegura V2</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="lab-warning lab-warning-secure">✅ VERSIÓN SEGURA v2 — Verificación de propiedad activa</div>
+
+  <%- include('../partials/navbar') %>
+
+  <main class="container">
+    <div class="page-header">
+      <a href="/evidences" class="btn btn-sm btn-outline">← Volver</a>
+      <div>
+        <a href="/evidences/<%= evidence.id %>/edit" class="btn btn-secondary">Editar</a>
+        <form action="/evidences/<%= evidence.id %>?_method=DELETE" method="POST" style="display:inline">
+          <button type="submit" class="btn btn-danger"
+                  onclick="return confirm('¿Eliminar?')">Eliminar</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="evidence-detail">
+      <div class="evidence-detail-header">
+        <h2><%= evidence.title %></h2>
+        <span class="evidence-status status-<%= evidence.status %>"><%= evidence.status %></span>
+      </div>
+
+      <div class="evidence-meta">
+        <span>📚 Curso: <strong><%= evidence.course %></strong></span>
+        <span>👤 Propietario: <strong><%= evidence.owner ? evidence.owner.email : 'unknown' %></strong></span>
+        <span>📅 Creado: <strong><%= new Date(evidence.createdAt).toLocaleDateString('es') %></strong></span>
+      </div>
+
+      <div class="evidence-description">
+        <h3>Descripción</h3>
+        <!-- V2: escape automático (corrección LAB-VULN-07) -->
+        <p><%= evidence.description %></p>
+      </div>
+
+      <% if (evidence.storedFilename) { %>
+        <div class="evidence-file">
+          <h3>Archivo adjunto</h3>
+          <p>📄 <%= evidence.originalFilename %> (<%= evidence.mimeType %>)</p>
+          <a href="/evidences/<%= evidence.id %>/file" class="btn btn-secondary">Descargar</a>
+        </div>
+      <% } %>
+
+      <div class="evidence-upload">
+        <h3>Subir archivo</h3>
+        <p class="text-muted">Tipos permitidos: PDF, PNG, JPG, TXT — Máx. 5 MB</p>
+        <form action="/evidences/<%= evidence.id %>/file" method="POST" enctype="multipart/form-data">
+          <div class="form-group">
+            <input type="file" name="file" id="file" accept=".pdf,.png,.jpg,.jpeg,.txt">
+          </div>
+          <button type="submit" class="btn btn-primary">Subir</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión — EvidenciaSegura V2</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="lab-warning lab-warning-secure">
+    ✅ VERSIÓN SEGURA v2 — Rate limiting activo | Argon2id | Session segura
+  </div>
+
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1>EvidenciaSegura</h1>
+        <span class="badge-v2">V2-SECURE</span>
+        <p class="auth-subtitle">Gestor Académico de Evidencias</p>
+      </div>
+
+      <% if (error) { %>
+        <div class="alert alert-error"><%= error %></div>
+      <% } %>
+
+      <form action="/auth/login" method="POST" class="auth-form">
+        <div class="form-group">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" name="email" required
+                 placeholder="student1@example.test" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" name="password" required
+                 autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Iniciar sesión</button>
+      </form>
+
+      <div class="lab-credentials">
+        <p><strong>Usuarios de laboratorio:</strong></p>
+        <code>student1@example.test / Student1Lab!</code><br>
+        <code>student2@example.test / Student2Lab!</code><br>
+        <code>admin@example.test / AdminLab!2024</code>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

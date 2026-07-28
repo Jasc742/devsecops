@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evidencias — EvidenciaSegura V1</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="lab-warning">
+    ⚠️ VERSIÓN INSEGURA — LAB-VULN-02 (IDOR), LAB-VULN-03 (SQLi en búsqueda)
+  </div>
+
+  <%- include('../partials/navbar') %>
+
+  <main class="container">
+    <div class="page-header">
+      <h2>Evidencias Académicas</h2>
+      <a href="/evidences/new" class="btn btn-primary">+ Nueva Evidencia</a>
+    </div>
+
+    <!-- LAB-VULN-03: El parámetro 'q' se usa en SQL concatenado -->
+    <form action="/evidences" method="GET" class="search-form">
+      <input type="text" name="q" placeholder="Buscar evidencias... (LAB-VULN-03: SQL injection aquí)"
+             value="<%= searchQuery %>" class="search-input">
+      <button type="submit" class="btn btn-secondary">Buscar</button>
+    </form>
+
+    <% if (searchQuery) { %>
+      <p class="search-info">
+        Resultados para: <strong><%= searchQuery %></strong>
+        <span class="vuln-badge">LAB-VULN-03: búsqueda sin parametrizar</span>
+      </p>
+    <% } %>
+
+    <% if (evidences.length === 0) { %>
+      <div class="empty-state">
+        <p>No hay evidencias registradas.</p>
+      </div>
+    <% } else { %>
+      <div class="evidence-grid">
+        <% evidences.forEach(function(ev) { %>
+          <div class="evidence-card">
+            <div class="evidence-card-header">
+              <span class="evidence-status status-<%= ev.status %>"><%= ev.status %></span>
+              <span class="evidence-course"><%= ev.course %></span>
+            </div>
+            <h3><a href="/evidences/<%= ev.id %>"><%= ev.title %></a></h3>
+            <!-- LAB-VULN-07 (opcional): descripción sin escape en versión XSS -->
+            <p class="evidence-desc"><%= ev.description.substring(0, 100) %>...</p>
+            <div class="evidence-card-footer">
+              <span class="evidence-owner">👤 <%= ev.owner_email %></span>
+              <div class="evidence-actions">
+                <a href="/evidences/<%= ev.id %>/edit" class="btn btn-sm btn-secondary">Editar</a>
+                <form action="/evidences/<%= ev.id %>?_method=DELETE" method="POST" style="display:inline">
+                  <button type="submit" class="btn btn-sm btn-danger"
+                          onclick="return confirm('¿Eliminar esta evidencia?')">Eliminar</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    <% } %>
+  </main>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>

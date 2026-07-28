@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin — EvidenciaSegura V1</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="lab-warning">⚠️ VERSIÓN INSEGURA — Panel Administrativo de Laboratorio</div>
+
+  <%- include('../partials/navbar') %>
+
+  <main class="container">
+    <h2>Panel de Administración</h2>
+    <p class="admin-subtitle">Todas las evidencias del sistema</p>
+
+    <section>
+      <h3>Evidencias (<%= evidences.length %>)</h3>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Propietario</th>
+            <th>Curso</th>
+            <th>Estado</th>
+            <th>Archivo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% evidences.forEach(function(ev) { %>
+            <tr>
+              <td><%= ev.id %></td>
+              <td><a href="/evidences/<%= ev.id %>"><%= ev.title %></a></td>
+              <td><%= ev.owner_email %></td>
+              <td><%= ev.course %></td>
+              <td><span class="evidence-status status-<%= ev.status %>"><%= ev.status %></span></td>
+              <td><%= ev.storedFilename ? '✅' : '—' %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </section>
+
+    <section style="margin-top:2rem">
+      <h3>Usuarios (<%= users.length %>)</h3>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Email</th>
+            <th>Rol</th>
+            <th>Registro</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% users.forEach(function(u) { %>
+            <tr>
+              <td><%= u.id %></td>
+              <td><%= u.email %></td>
+              <td><strong><%= u.role %></strong></td>
+              <td><%= new Date(u.createdAt).toLocaleDateString('es') %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>

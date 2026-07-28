@@ -1,0 +1,44 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        Int        @id @default(autoincrement())
+  email     String     @unique
+  // LAB-VULN-01: password almacenado como MD5 sin salt — NUNCA usar en producción
+  password  String
+  role      Role       @default(student)
+  createdAt DateTime   @default(now())
+  evidences Evidence[]
+}
+
+model Evidence {
+  id               Int      @id @default(autoincrement())
+  title            String
+  description      String
+  course           String
+  status           Status   @default(draft)
+  ownerId          Int
+  owner            User     @relation(fields: [ownerId], references: [id])
+  storedFilename   String?
+  originalFilename String?
+  mimeType         String?
+  sizeBytes        Int?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+enum Role {
+  student
+  admin
+}
+
+enum Status {
+  draft
+  submitted
+}

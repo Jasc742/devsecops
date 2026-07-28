@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nueva Evidencia — EvidenciaSegura V1</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="lab-warning">⚠️ VERSIÓN INSEGURA — LAB-VULN-02: owner_id manipulable</div>
+
+  <%- include('../partials/navbar') %>
+
+  <main class="container">
+    <div class="page-header">
+      <a href="/evidences" class="btn btn-sm btn-outline">← Volver</a>
+      <h2>Nueva Evidencia</h2>
+    </div>
+
+    <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+
+    <div class="form-card">
+      <form action="/evidences" method="POST">
+        <!-- LAB-VULN-02: El servidor acepta owner_id del cliente -->
+        <div class="vuln-notice">
+          ⚠️ LAB-VULN-02: El campo owner_id es aceptado por el servidor.<br>
+          Un estudiante puede asignar esta evidencia a otro usuario.
+        </div>
+        <div class="form-group">
+          <label>owner_id (LAB-VULN-02)</label>
+          <input type="number" name="owner_id" value="<%= user.id %>" class="form-control vuln-field">
+        </div>
+
+        <div class="form-group">
+          <label for="title">Título *</label>
+          <input type="text" id="title" name="title" required class="form-control"
+                 placeholder="Título de la evidencia">
+        </div>
+        <div class="form-group">
+          <label for="description">Descripción *</label>
+          <textarea id="description" name="description" required class="form-control" rows="4"
+                    placeholder="Descripción de la evidencia"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="course">Curso *</label>
+          <input type="text" id="course" name="course" required class="form-control"
+                 placeholder="Nombre del curso">
+        </div>
+        <div class="form-group">
+          <label for="status">Estado</label>
+          <select id="status" name="status" class="form-control">
+            <option value="draft">Borrador</option>
+            <option value="submitted">Enviado</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <a href="/evidences" class="btn btn-outline">Cancelar</a>
+          <button type="submit" class="btn btn-primary">Crear Evidencia</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>
