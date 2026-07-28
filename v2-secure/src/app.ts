@@ -67,7 +67,7 @@ app.use(
     saveUninitialized: false,
     cookie: {
       httpOnly: true,       // Corrección LAB-VULN-01: no accesible desde JS
-      secure: config.nodeEnv === 'production',
+      secure: false,        // En lab local (HTTP): false. En prod real con TLS: true
       sameSite: 'lax',      // Corrección LAB-VULN-01: protección CSRF básica
       maxAge: 2 * 60 * 60 * 1000, // 2 horas
     },
