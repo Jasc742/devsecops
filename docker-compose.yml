@@ -29,7 +29,7 @@ services:
     networks:
       - net-insecure
     ports:
-      - "127.0.0.1:5433:5432"
+      - "127.0.0.1:5435:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${V1_POSTGRES_USER:-v1user} -d ${V1_POSTGRES_DB:-evidencia_v1}"]
       interval: 10s
@@ -76,7 +76,7 @@ services:
     networks:
       - net-secure
     ports:
-      - "127.0.0.1:5434:5432"
+      - "127.0.0.1:5436:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${V2_POSTGRES_USER:-v2user} -d ${V2_POSTGRES_DB:-evidencia_v2}"]
       interval: 10s

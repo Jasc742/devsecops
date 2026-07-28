@@ -70,9 +70,9 @@ Documentación de arquitectura detallada: [`docs/architecture/`](docs/architectu
 | Servicio | Puerto | Perfil |
 |----------|--------|--------|
 | app-insecure | 127.0.0.1:3001 | insecure |
-| db-insecure | 127.0.0.1:5433 | insecure |
+| db-insecure | 127.0.0.1:5435 | insecure |
 | app-secure | 127.0.0.1:3002 | secure |
-| db-secure | 127.0.0.1:5434 | secure |
+| db-secure | 127.0.0.1:5436 | secure |
 
 ---
 

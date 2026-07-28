@@ -15,7 +15,7 @@ graph TB
     subgraph "Red Local de Laboratorio (127.0.0.1)"
         subgraph "Docker: Profile insecure / secure"
             App["🖥️ Aplicación Express<br/>(Node.js + TypeScript)<br/>Puerto 3001 / 3002"]
-            DB["🗄️ PostgreSQL<br/>(Red interna Docker)<br/>Puerto 5433 / 5434"]
+            DB["🗄️ PostgreSQL<br/>(Red interna Docker)<br/>Puerto 5435 / 5436"]
             FileStore["📁 Almacenamiento<br/>de Archivos<br/>(Volumen Docker)"]
         end
         CI["⚙️ Pipeline CI<br/>(GitHub Actions)<br/>Solo para v2-secure"]
