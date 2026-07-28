@@ -11,6 +11,9 @@
 
 FROM node:20-alpine
 
+# Instalar openssl para compatibilidad con Prisma en Alpine
+RUN apk add --no-cache openssl
+
 # LAB-VULN-05: Usuario root (intencional para comparar con V2)
 # En V2: RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 WORKDIR /app
