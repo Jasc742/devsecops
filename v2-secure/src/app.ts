@@ -10,22 +10,7 @@ import { authRouter } from './routes/auth.routes';
 import { evidenceRouter } from './routes/evidence.routes';
 import { adminRouter } from './routes/admin.routes';
 
-// Extender Request con correlation_id y session
-declare module 'express-serve-static-core' {
-  interface Request {
-    correlationId: string;
-  }
-}
-
-declare module 'express-session' {
-  interface SessionData {
-    user?: {
-      id: number;
-      email: string;
-      role: string;
-    };
-  }
-}
+import './types/express';
 
 const app = express();
 

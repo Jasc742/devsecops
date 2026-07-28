@@ -3,12 +3,39 @@ import multer from 'multer';
 import path from 'path';
 import fs from 'fs';
 import { v4 as uuidv4 } from 'uuid';
-import { fromBuffer } from 'file-type';
 import { requireAuth } from '../middlewares/auth.middleware';
 import { evidenceService } from '../services/evidence.service';
 import { createEvidenceSchema, updateEvidenceSchema } from '../validators/evidence.validator';
 import { config } from '../config';
 import { auditLog } from '../logger';
+
+function detectFileType(buffer: Buffer): { mime: string; ext: string } | null {
+  if (!buffer || buffer.length < 4) return null;
+
+  if (buffer[0] === 0x25 && buffer[1] === 0x50 && buffer[2] === 0x44 && buffer[3] === 0x46) {
+    return { mime: 'application/pdf', ext: 'pdf' };
+  }
+  if (buffer[0] === 0x89 && buffer[1] === 0x50 && buffer[2] === 0x4E && buffer[3] === 0x47) {
+    return { mime: 'image/png', ext: 'png' };
+  }
+  if (buffer[0] === 0xFF && buffer[1] === 0xD8 && buffer[2] === 0xFF) {
+    return { mime: 'image/jpeg', ext: 'jpg' };
+  }
+
+  let isText = true;
+  const checkLen = Math.min(buffer.length, 512);
+  for (let i = 0; i < checkLen; i++) {
+    if (buffer[i] === 0x00) {
+      isText = false;
+      break;
+    }
+  }
+  if (isText) {
+    return { mime: 'text/plain', ext: 'txt' };
+  }
+
+  return null;
+}
 
 export const evidenceRouter = Router();
 
@@ -185,7 +212,7 @@ evidenceRouter.post('/:id/file', requireAuth, upload.single('file'), async (req:
 
   try {
     // Corrección LAB-VULN-04: Verificar magic bytes del archivo
-    const detectedType = await fromBuffer(req.file.buffer);
+    const detectedType = detectFileType(req.file.buffer);
     const actualMime = detectedType?.mime || 'application/octet-stream';
 
     if (!ALLOWED_MIME_TYPES.has(actualMime)) {
