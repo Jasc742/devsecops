@@ -32,7 +32,7 @@ RUN npx prisma generate
 COPY . .
 
 # Compilar TypeScript
-RUN npm run build
+RUN npm run build && cp -r src/views dist/views && cp -r src/public dist/public
 
 # Directorio de uploads
 RUN mkdir -p /app/uploads

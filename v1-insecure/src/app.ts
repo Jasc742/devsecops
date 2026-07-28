@@ -2,6 +2,7 @@ import express from 'express';
 import session from 'express-session';
 import methodOverride from 'method-override';
 import path from 'path';
+import fs from 'fs';
 import { config } from './config';
 import { authRouter } from './routes/auth.routes';
 import { evidenceRouter } from './routes/evidence.routes';
@@ -9,12 +10,18 @@ import { adminRouter } from './routes/admin.routes';
 
 const app = express();
 
-// ─── Configuración de vistas ───────────────────────────────────────────────
-app.set('view engine', 'ejs');
-app.set('views', path.join(__dirname, 'views'));
+// ─── Configuración de vistas y estáticos ──────────────────────────────────
+const viewsPath = fs.existsSync(path.join(__dirname, 'views'))
+  ? path.join(__dirname, 'views')
+  : path.join(__dirname, '../src/views');
 
-// ─── Static files ─────────────────────────────────────────────────────────
-app.use(express.static(path.join(__dirname, 'public')));
+const publicPath = fs.existsSync(path.join(__dirname, 'public'))
+  ? path.join(__dirname, 'public')
+  : path.join(__dirname, '../src/public');
+
+app.set('view engine', 'ejs');
+app.set('views', viewsPath);
+app.use(express.static(publicPath));
 
 // ─── Body parsing ──────────────────────────────────────────────────────────
 app.use(express.urlencoded({ extended: true }));

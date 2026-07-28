@@ -3,6 +3,7 @@ import session from 'express-session';
 import methodOverride from 'method-override';
 import helmet from 'helmet';
 import path from 'path';
+import fs from 'fs';
 import { config } from './config';
 import { logger, generateCorrelationId } from './logger';
 import { authRouter } from './routes/auth.routes';
@@ -55,12 +56,18 @@ app.use(
   })
 );
 
-// ─── Configuración de vistas ──────────────────────────────────────────────
-app.set('view engine', 'ejs');
-app.set('views', path.join(__dirname, 'views'));
+// ─── Configuración de vistas y estáticos ──────────────────────────────────
+const viewsPath = fs.existsSync(path.join(__dirname, 'views'))
+  ? path.join(__dirname, 'views')
+  : path.join(__dirname, '../src/views');
 
-// ─── Static files ─────────────────────────────────────────────────────────
-app.use(express.static(path.join(__dirname, 'public')));
+const publicPath = fs.existsSync(path.join(__dirname, 'public'))
+  ? path.join(__dirname, 'public')
+  : path.join(__dirname, '../src/public');
+
+app.set('view engine', 'ejs');
+app.set('views', viewsPath);
+app.use(express.static(publicPath));
 
 // ─── Body parsing con límites ─────────────────────────────────────────────
 app.use(express.urlencoded({ extended: true, limit: '10kb' }));

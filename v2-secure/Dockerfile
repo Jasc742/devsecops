@@ -17,7 +17,7 @@ RUN npm ci --include=dev
 
 COPY . .
 RUN npx prisma generate
-RUN npm run build
+RUN npm run build && cp -r src/views dist/views && cp -r src/public dist/public
 
 # ── Stage 2: Runtime ──────────────────────────────────────
 FROM node:20-alpine AS runner
