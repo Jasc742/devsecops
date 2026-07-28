@@ -41,4 +41,4 @@ RUN mkdir -p /app/uploads
 EXPOSE 3001
 
 # Script de inicio: migrate + seed + start
-CMD ["sh", "-c", "npx prisma migrate deploy && node -e \"require('./dist/server.js')\" || node dist/server.js"]
+CMD ["sh", "-c", "npx prisma migrate deploy && npm run db:seed && node dist/server.js"]

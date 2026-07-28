@@ -5,12 +5,12 @@
   "private": true,
   "scripts": {
     "dev": "ts-node-dev --respawn src/server.ts",
-    "build": "tsc",
+    "build": "tsc && npx tsc prisma/seed.ts --outDir dist/prisma --module commonjs --target ES2020 --esModuleInterop --skipLibCheck",
     "start": "node dist/server.js",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate deploy",
-    "db:seed": "ts-node prisma/seed.ts",
-    "db:reset": "prisma migrate reset --force && ts-node prisma/seed.ts",
+    "db:seed": "node dist/prisma/seed.js",
+    "db:reset": "prisma migrate reset --force && node dist/prisma/seed.js",
     "test": "jest --runInBand --forceExit",
     "test:coverage": "jest --runInBand --forceExit --coverage",
     "lint": "eslint src --ext .ts",
@@ -64,6 +64,6 @@
     "testMatch": ["**/tests/**/*.test.ts"]
   },
   "prisma": {
-    "seed": "ts-node prisma/seed.ts"
+    "seed": "node dist/prisma/seed.js"
   }
 }
