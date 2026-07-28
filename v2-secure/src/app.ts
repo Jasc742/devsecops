@@ -10,8 +10,6 @@ import { authRouter } from './routes/auth.routes';
 import { evidenceRouter } from './routes/evidence.routes';
 import { adminRouter } from './routes/admin.routes';
 
-import './types/express';
-
 const app = express();
 
 // ─── Correlation ID ───────────────────────────────────────────────────────
