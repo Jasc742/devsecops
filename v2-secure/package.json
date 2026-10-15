@@ -18,7 +18,7 @@
     "sbom": "cyclonedx-npm --output-file sbom.json"
   },
   "dependencies": {
-    "@prisma/client": "^5.10.0",
+    "@prisma/client": "^7.9.1",
     "argon2": "^0.31.2",
     "connect-pg-simple": "^9.0.1",
     "csurf": "^1.11.0",
